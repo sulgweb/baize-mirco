@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baize.user.mapper.UserMapper">
+
+	<resultMap id="UserResultMap" type="com.baize.user.entity.User">
+		<id property="id" column="id"/>
+		<result property="account" column="account"/>
+		<result property="password" column="password"/>
+		<result property="name" column="name"/>
+		<result property="age" column="age"/>
+		<result property="role" column="role"/>
+	</resultMap>
+
+	<insert id="insert">
+		INSERT INTO users (id, account, password, name, age, role)
+		VALUES (#{id}, #{account}, #{password}, #{name}, #{age}, #{role})
+	</insert>
+
+	<update id="updateById">
+		UPDATE users
+		SET password = #{password},
+		    name = #{name},
+		    age = #{age}
+		WHERE id = #{id}
+	</update>
+
+	<delete id="deleteById">
+		DELETE FROM users WHERE id = #{id}
+	</delete>
+
+	<select id="selectById" resultMap="UserResultMap">
+		SELECT id, account, password, name, age, role FROM users WHERE id = #{id}
+	</select>
+
+	<select id="selectByAccount" resultMap="UserResultMap">
+		SELECT id, account, password, name, age, role FROM users WHERE account = #{account}
+	</select>
+
+	<select id="selectAll" resultMap="UserResultMap">
+		SELECT id, account, password, name, age, role FROM users ORDER BY role, account
+	</select>
+</mapper>
